@@ -1,4 +1,6 @@
-package com.java.CodeJavaV1.LinkedList;
+package com.java.CodeJavaV1.LinkedList.LL;
+
+
 
 public class LL {
     private Node head;
@@ -82,6 +84,39 @@ public class LL {
         tail=temp;
         size--;
         return val;
+    }
+
+    public int deletePos(int index){
+        if (index==0){
+            return deleteFirst();
+        }
+        if(index==size-1){
+            return deleteLast();
+        }
+        int i=0;
+        Node temp=head;
+        while (i<index-1){
+            temp=temp.next;
+            i++;
+        }
+        int val=temp.next.data;
+        temp.next=temp.next.next;
+        size--;
+        return val;
+    }
+
+    public void reverseLL(){
+
+        Node prev=null;
+        Node curr=head;
+        //Node next;
+        while (curr!=null){
+            Node temp=curr.next;
+            curr.next=prev;
+            prev=curr;
+            curr=temp;
+        }
+        //return prev;
     }
 
 }
